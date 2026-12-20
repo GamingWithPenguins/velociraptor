@@ -1,11 +1,11 @@
 kind: import
 
 description: |
-  Declarative OS policy, systemd presets/sysusers/tmpfiles, bootc update timers, ujust recipes, and /etc/skel overlay.
+  Declarative OS policy, systemd presets/sysusers/tmpfiles, bootc update timers, and /etc/skel overlay (isolated under files/overlay/).
 
 sources:
 - kind: local
-  path: files
+  path: files/overlay
 
 depends:
 - core/base-platform.bst

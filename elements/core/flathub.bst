@@ -5,9 +5,9 @@ description: |
 
 sources:
 - kind: local
-  path: files/etc/flatpak/remotes.d/flathub.flatpakrepo
+  path: files/flathub/flathub.flatpakrepo
 - kind: local
-  path: files/usr/lib/systemd/system/velociraptor-flathub-remote.service
+  path: files/flathub/velociraptor-flathub-remote.service
 
 build-depends:
 - core/base-platform.bst

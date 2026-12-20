@@ -11,9 +11,9 @@ sources:
 - kind: patch
   path: patches/linux/0001-velociraptor-desktop-preempt-ntsync.patch
 - kind: local
-  path: files/usr/lib/kernel/velociraptor-x86_64.config
+  path: files/kernel/velociraptor-x86_64.config
 - kind: local
-  path: files/usr/lib/dracut/dracut.conf.d/10-velociraptor-bootc.conf
+  path: files/kernel/10-velociraptor-bootc.conf
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst
@@ -30,6 +30,9 @@ build-depends:
   filename: components/dracut.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/systemd-ukify.bst
+- deps/python3-pefile.bst
 - core/base-platform.bst
 
 runtime-depends:
@@ -45,16 +48,19 @@ config:
   build-commands:
   - |
     make defconfig
-    ARCH=x86_64 scripts/kconfig/merge_config.sh -m .config velociraptor-x86_64.config
+    ARCH=x86_64 scripts/kconfig/merge_config.sh -m .config "%{build-root}/velociraptor-x86_64.config"
     make olddefconfig
     make -j"${MAXJOBS}" bzImage modules
   install-commands:
   - |
     KVER=$(make -s kernelrelease)
     install -Dm644 arch/x86/boot/bzImage "%{install-root}%{libdir}/modules/${KVER}/vmlinuz"
-    install -Dm644 10-velociraptor-bootc.conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf"
+    install -Dm644 "%{build-root}/10-velociraptor-bootc.conf" "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf"
     make INSTALL_MOD_PATH="%{install-root}%{prefix}" modules_install
-    dracut --no-hostonly --conf 10-velociraptor-bootc.conf --kver "${KVER}" \
+    dracut --no-hostonly \
+      --conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf" \
+      --kmoddir "%{install-root}%{libdir}/modules/${KVER}" \
+      --kver "${KVER}" \
       "%{install-root}%{libdir}/modules/${KVER}/initramfs.img"
     ukify build \
       --linux="%{install-root}%{libdir}/modules/${KVER}/vmlinuz" \

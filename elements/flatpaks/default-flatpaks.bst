@@ -5,13 +5,13 @@ description: |
 
 sources:
 - kind: local
-  path: files/etc/flatpak/default-flatpaks.list
+  path: files/flatpaks/default-flatpaks.list
 - kind: local
-  path: files/usr/lib/systemd/system/velociraptor-flatpak-sync.service
+  path: files/flatpaks/velociraptor-flatpak-sync.service
 - kind: local
-  path: files/usr/lib/systemd/system/velociraptor-flatpak-update.service
+  path: files/flatpaks/velociraptor-flatpak-update.service
 - kind: local
-  path: files/usr/lib/systemd/system/velociraptor-flatpak-update.timer
+  path: files/flatpaks/velociraptor-flatpak-update.timer
 
 build-depends:
 - core/base-platform.bst

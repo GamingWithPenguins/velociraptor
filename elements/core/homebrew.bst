@@ -5,11 +5,11 @@ description: |
 
 sources:
 - kind: local
-  path: files/etc/brew/Brewfile
+  path: files/homebrew/Brewfile
 - kind: local
-  path: files/etc/profile.d/velociraptor-brew.sh
+  path: files/homebrew/velociraptor-brew.sh
 - kind: local
-  path: files/usr/lib/systemd/system/velociraptor-brew-sync.service
+  path: files/homebrew/velociraptor-brew-sync.service
 
 build-depends:
 - core/base-platform.bst

@@ -5,9 +5,9 @@ description: |
 
 sources:
 - kind: local
-  path: files/usr/bin/noctalia-flatpak-theme-sync
+  path: files/flatpak-theme/noctalia-flatpak-theme-sync
 - kind: local
-  path: files/etc/skel/.local/share/flatpak/overrides/global
+  path: files/flatpak-theme/global
 
 build-depends:
 - core/base-platform.bst

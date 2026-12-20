@@ -37,8 +37,8 @@ config:
     make install DESTDIR="%{install-root}" PREFIX="%{prefix}"
     EFI_ARCH="x64"
     EFI_UPDATES="%{install-root}%{indep-libdir}/bootupd/updates"
-    install -Dm644 "%{indep-libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi" \
-      "${EFI_UPDATES}/EFI/systemd/systemd-boot${EFI_ARCH}.efi"
-    install -Dm644 "%{indep-libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi" \
-      "${EFI_UPDATES}/EFI/BOOT/BOOT${EFI_ARCH^^}.EFI"
-    bootupctl backend generate-update-metadata "%{install-root}"
+    EFI_SRC="%{indep-libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"
+    [ -f "${EFI_SRC}" ] || EFI_SRC="%{libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"
+    install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/systemd/systemd-boot${EFI_ARCH}.efi"
+    install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/BOOT/BOOT${EFI_ARCH^^}.EFI"
+    "%{install-root}%{bindir}/bootupctl" backend generate-update-metadata "%{install-root}"

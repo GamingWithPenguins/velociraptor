@@ -10,9 +10,9 @@ sources:
   ref: 1.40.0-0-g8e1a2b3c4d5f
 - kind: cargo2
 - kind: local
-  path: files/usr/bin/ujust
+  path: files/ujust/ujust
 - kind: local
-  path: files/usr/share/velociraptor/just/10-system.just
+  path: files/ujust/10-system.just
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst
