@@ -31,6 +31,11 @@ jobs:
       - name: Checkout velociraptor
         uses: actions/checkout@v7
 
+      - name: Install systemd unit check dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak
+
       - name: Check systemd unit & overlay syntax
         run: |
           systemd-analyze verify files/overlay/usr/lib/systemd/system/*.service files/*/*.service

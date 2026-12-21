@@ -1,13 +1,15 @@
 [Unit]
 Description=Configure compressed zstd ZRAM swap
-After=local-fs.target
-Before=swap.target
+DefaultDependencies=no
+After=systemd-modules-load.service local-fs.target
+Before=swap.target shutdown.target
+Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c 'modprobe zram && DEV=$(zramctl --find --size "$(awk '''/MemTotal/{mb=int($2/1024/2); if(mb>8192) mb=8192; print mb"M"}''' /proc/meminfo)" --algorithm zstd) && mkswap "${DEV}" && swapon -p 100 "${DEV}"'
-ExecStop=/bin/sh -c 'awk '''/\/dev\/zram/{print $1}''' /proc/swaps | xargs -r -n1 swapoff'
+ExecStart=/bin/sh -c 'modprobe zram && read -r _ kb _ < /proc/meminfo && mb=$((kb / 2048)) && if [ "${mb}" -gt 8192 ]; then mb=8192; fi && DEV=$(zramctl --find --size "${mb}M" --algorithm zstd) && mkswap "${DEV}" && swapon -p 100 "${DEV}"'
+ExecStop=/bin/sh -c 'while read -r dev _; do case "${dev}" in /dev/zram*) swapoff "${dev}" && zramctl --reset "${dev}" ;; esac; done < /proc/swaps'
 
 [Install]
 WantedBy=swap.target
