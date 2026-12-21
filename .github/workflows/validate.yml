@@ -1,0 +1,36 @@
+name: Validate BuildStream Graph
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate-bst-graph:
+    runs-on: ubuntu-24.04
+    container:
+      image: registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229
+    steps:
+      - name: Checkout velociraptor
+        uses: actions/checkout@v4
+
+      - name: Cache BuildStream CAS & junctions
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/buildstream
+          key: bst-validate-${{ runner.os }}-${{ hashFiles('elements/junctions/*.bst', 'project.conf') }}
+          restore-keys: bst-validate-${{ runner.os }}-
+
+      - name: Run BuildStream 2 graph & junction check
+        run: |
+          bst -o arch x86_64 show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
+
+  validate-systemd-units:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout velociraptor
+        uses: actions/checkout@v4
+
+      - name: Check systemd unit & overlay syntax
+        run: |
+          systemd-analyze verify files/overlay/usr/lib/systemd/system/*.service files/*/*.service

@@ -1,0 +1,79 @@
+name: Build, Rechunk & Publish Single Gaming OCI
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  build-bst-oci:
+    runs-on: ubuntu-24.04
+    container:
+      image: registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229
+      options: --privileged
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache BuildStream CAS & sources
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/buildstream
+          key: bst-cas-x86_64-${{ hashFiles('elements/**/*.bst', 'project.conf') }}
+          restore-keys: bst-cas-x86_64-
+
+      - name: Build single unified gaming bootc OCI image via BuildStream 2
+        run: |
+          ./scripts/build-oci.sh testing
+
+      - name: Upload checked-out OCI directory artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: velociraptor-oci
+          path: ./out/oci
+          retention-days: 1
+
+  rechunk-and-publish:
+    needs: build-bst-oci
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built OCI directory
+        uses: actions/download-artifact@v4
+        with:
+          name: velociraptor-oci
+          path: ./out/oci
+
+      - name: Install syft & cosign
+        uses: anchore/sbom-action/download-syft@v0
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Rechunk OCI image into delta-friendly layers & lint
+        run: |
+          ./scripts/rechunk-oci.sh ./out/oci ./out/oci-rechunked
+
+      - name: Generate SPDX SBOM with syft
+        run: |
+          syft "oci-dir:./out/oci-rechunked" -o spdx-json > ./out/velociraptor.spdx.json
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push OCI image & sign with cosign
+        run: |
+          skopeo copy oci:./out/oci-rechunked "docker://ghcr.io/velociraptor-os/velociraptor:testing"
+          cosign sign --yes "ghcr.io/velociraptor-os/velociraptor:testing"
+          cosign attest --yes --predicate ./out/velociraptor.spdx.json --type spdxjson "ghcr.io/velociraptor-os/velociraptor:testing"
