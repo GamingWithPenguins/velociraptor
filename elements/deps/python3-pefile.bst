@@ -13,11 +13,9 @@ sources:
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst
+  filename: public-stacks/buildsystem-python-setuptools.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/python3.bst
-- junction: junctions/freedesktop-sdk.bst
-  filename: components/python3-setuptools.bst
-- junction: junctions/freedesktop-sdk.bst
-  filename: components/python3-wheel.bst
 
 runtime-depends:
 - junction: junctions/freedesktop-sdk.bst
