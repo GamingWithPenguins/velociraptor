@@ -1,7 +1,7 @@
 kind: manual
 
 description: |
-  Header-only stb libraries (<stb/stb_image_resize2.h>) required by Noctalia Greeter.
+  Header-only stb libraries (<stb/stb_image_resize2.h>, <stb/stb_image_write.h>) required by Noctalia C++ apps.
 
 sources:
 - kind: git_repo
@@ -16,3 +16,4 @@ config:
   install-commands:
   - |
     install -Dm644 deprecated/stb_image_resize2.h "%{install-root}%{includedir}/stb/stb_image_resize2.h"
+    install -Dm644 stb_image_write.h "%{install-root}%{includedir}/stb/stb_image_write.h"

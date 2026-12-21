@@ -15,6 +15,8 @@ build-depends:
 - core/base-platform.bst
 - deps/desktop-libs.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/icu.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/wayland.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/wayland-protocols.bst
@@ -34,11 +36,15 @@ build-depends:
   filename: components/jpeg.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/mesa-headers.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libglvnd.bst
 
 runtime-depends:
 - core/base-platform.bst
 - deps/desktop-libs.bst
 - desktop/papirus-icon-theme.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/icu.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/librsvg.bst
 - junction: junctions/freedesktop-sdk.bst
@@ -47,6 +53,8 @@ runtime-depends:
   filename: components/libpng.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/jpeg.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libglvnd.bst
 
 variables:
   meson-local: >-

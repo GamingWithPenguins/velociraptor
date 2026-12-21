@@ -15,26 +15,57 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/glib.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/gsettings-desktop-schemas.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/dbus.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/libarchive.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/fuse3.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/systemd-libs.bst
 - core/base-platform.bst
 
 runtime-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/glib.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/gsettings-desktop-schemas.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/libarchive.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/fuse3.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/systemd-libs.bst
 - core/base-platform.bst
 
 variables:
   meson-local: >-
+    -Dadmin=false
+    -Dafc=false
+    -Dafp=false
+    -Darchive=true
+    -Dbluray=false
+    -Dcdda=false
+    -Ddnssd=false
+    -Dfuse=true
     -Dgcr=false
+    -Dgcrypt=false
     -Dgoa=false
     -Dgoogle=false
-    -Donedrive=false
-    -Dbluray=false
-    -Ddocumentation=false
+    -Dgphoto2=false
+    -Dgudev=false
+    -Dhttp=false
+    -Dkeyring=false
+    -Dlibusb=false
+    -Dlogind=true
     -Dman=false
+    -Dmtp=false
+    -Dnfs=false
+    -Donedrive=false
+    -Dsftp=false
+    -Dsmb=false
+    -Dudisks2=false
+    -Dwsdd=false

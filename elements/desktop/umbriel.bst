@@ -16,9 +16,27 @@ build-depends:
 - desktop/wlroots.bst
 - deps/cpp-libs.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/wayland.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/wayland-protocols.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libinput.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libei.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libdrm.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libdisplay-info.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/lcms.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/libxkbcommon.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/xorg-lib-xcb.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/xcb-util-wm.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/systemd-libs.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/cairo.bst
 - junction: junctions/freedesktop-sdk.bst
@@ -28,10 +46,19 @@ build-depends:
 
 runtime-depends:
 - desktop/wlroots.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libei.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libdisplay-info.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/lcms.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/xcb-util-wm.bst
 - desktop/xwayland-satellite.bst
 
 variables:
   meson-local: >-
     -Dcpp_std=c++23
     -Dinit=systemd
+    -Dtests=disabled
     -Dbuildtype=release

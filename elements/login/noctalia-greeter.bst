@@ -33,12 +33,32 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/libinput.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/wayland.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/wayland-protocols.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libxkbcommon.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libepoxy.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/freetype.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/fontconfig.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/mesa-headers.bst
 
 runtime-depends:
 - login/greetd.bst
 - desktop/umbriel.bst
 - deps/cpp-libs.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/wayland.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libepoxy.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/freetype.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/fontconfig.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/libjxl.bst
 - junction: junctions/freedesktop-sdk.bst

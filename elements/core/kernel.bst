@@ -32,7 +32,6 @@ build-depends:
   filename: components/systemd.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd-ukify.bst
-- deps/python3-pefile.bst
 - core/base-platform.bst
 
 runtime-depends:
