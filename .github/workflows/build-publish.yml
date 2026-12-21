@@ -20,10 +20,10 @@ jobs:
       options: --privileged
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache BuildStream CAS & sources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/buildstream
           key: bst-cas-x86_64-${{ hashFiles('elements/**/*.bst', 'project.conf') }}
@@ -34,7 +34,7 @@ jobs:
           ./scripts/build-oci.sh testing
 
       - name: Upload checked-out OCI directory artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: velociraptor-oci
           path: ./out/oci
@@ -45,17 +45,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download built OCI directory
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: velociraptor-oci
           path: ./out/oci
 
       - name: Install syft & cosign
         uses: anchore/sbom-action/download-syft@v0
-      - uses: sigstore/cosign-installer@v3
+      - uses: sigstore/cosign-installer@v4.1.4
 
       - name: Rechunk OCI image into delta-friendly layers & lint
         run: |
@@ -66,7 +66,7 @@ jobs:
           syft "oci-dir:./out/oci-rechunked" -o spdx-json > ./out/velociraptor.spdx.json
 
       - name: Login to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

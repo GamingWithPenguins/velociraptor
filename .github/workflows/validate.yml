@@ -12,10 +12,10 @@ jobs:
       image: registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229
     steps:
       - name: Checkout velociraptor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache BuildStream CAS & junctions
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/buildstream
           key: bst-validate-${{ runner.os }}-${{ hashFiles('elements/junctions/*.bst', 'project.conf') }}
@@ -23,13 +23,13 @@ jobs:
 
       - name: Run BuildStream 2 graph & junction check
         run: |
-          bst -o arch x86_64 show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
+          bst -o target_arch x86_64 show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
 
   validate-systemd-units:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout velociraptor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check systemd unit & overlay syntax
         run: |
