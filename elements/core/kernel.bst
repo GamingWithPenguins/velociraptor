@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: github:OpenGamingCollective/linux.git
-  track: main
-  ref: v6.13.7-ogc1-0-g5e81d4c9a203
+  track: ogc-7.3.y
+  ref: v7.3.9-ogc2-0-g108021c9c8854664cea8dc7617c4f23dedcc39b3
 - kind: patch
   path: patches/linux/0001-velociraptor-desktop-preempt-ntsync.patch
 - kind: local
@@ -54,17 +54,17 @@ config:
   install-commands:
   - |
     KVER=$(make -s kernelrelease)
-    install -Dm644 arch/x86/boot/bzImage "%{install-root}%{libdir}/modules/${KVER}/vmlinuz"
+    install -Dm644 arch/x86/boot/bzImage "%{install-root}%{indep-libdir}/modules/${KVER}/vmlinuz"
     install -Dm644 "%{build-root}/10-velociraptor-bootc.conf" "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf"
     make INSTALL_MOD_PATH="%{install-root}%{prefix}" modules_install
     dracut --no-hostonly \
       --conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf" \
-      --kmoddir "%{install-root}%{libdir}/modules/${KVER}" \
+      --kmoddir "%{install-root}%{indep-libdir}/modules/${KVER}" \
       --kver "${KVER}" \
-      "%{install-root}%{libdir}/modules/${KVER}/initramfs.img"
+      "%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img"
     ukify build \
-      --linux="%{install-root}%{libdir}/modules/${KVER}/vmlinuz" \
-      --initrd="%{install-root}%{libdir}/modules/${KVER}/initramfs.img" \
+      --linux="%{install-root}%{indep-libdir}/modules/${KVER}/vmlinuz" \
+      --initrd="%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img" \
       --uname="${KVER}" \
       --cmdline="rw quiet splash systemd.show_status=auto" \
-      --output="%{install-root}%{libdir}/modules/${KVER}/uki.efi"
+      --output="%{install-root}%{indep-libdir}/modules/${KVER}/uki.efi"

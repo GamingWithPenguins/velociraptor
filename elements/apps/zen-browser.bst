@@ -5,8 +5,8 @@ description: |
 
 sources:
 - kind: tar
-  url: zen:1.12.5b/zen.linux-x86_64.tar.xz
-  ref: d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35
+  url: zen:1.27.1b/zen.linux-x86_64.tar.xz
+  ref: 5191e6107b8bd476addcc1e0997a35f4eb9092a106761578c32f75b9f58a25a9
 
 build-depends:
 - core/base-platform.bst

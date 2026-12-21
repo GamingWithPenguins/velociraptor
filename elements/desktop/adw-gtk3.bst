@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: github:lassekongo83/adw-gtk3.git
-  track: v5.*
-  ref: v5.6-0-g92a4d017c8be
+  track: "v*"
+  ref: v6.5-0-g34a69db97369475e931b10ce699d0be2307a5def
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

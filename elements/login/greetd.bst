@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:kennylevinsen/greetd.git
   track: 0.10.*
-  ref: 0.10.3-0-g82e4d1c90b22
+  ref: 0.10.3-0-g08efe60feceea8c81f9571c666880ff1e1c2e3ff
 - kind: cargo2
 
 build-depends:
@@ -30,5 +30,5 @@ config:
   - |
     install -Dm755 target/release/greetd "%{install-root}%{bindir}/greetd"
     install -Dm755 target/release/agreety "%{install-root}%{bindir}/agreety"
-    install -Dm644 greetd.service "%{install-root}%{libdir}/systemd/system/greetd.service"
+    install -Dm644 greetd.service "%{install-root}%{indep-libdir}/systemd/system/greetd.service"
     mkdir -p "%{install-root}/etc/greetd"

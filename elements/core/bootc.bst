@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:bootc-dev/bootc.git
   track: v1.*
-  ref: v1.1.6-0-g3b7c82a1e5f0
+  ref: v1.17.6-0-gb3bf6d2d29a7cd3bd1f9617b469350cc18015630
 - kind: cargo2
 
 build-depends:
@@ -26,7 +26,7 @@ runtime-depends:
 config:
   build-commands:
   - |
-    cargo build --release --offline --bin bootc
+    cargo build --release --offline --bins
   install-commands:
   - |
-    make install-all DESTDIR="%{install-root}" PREFIX="%{prefix}"
+    make install install-ostree-hooks SKIP_BUILD=1 DISABLE_DOCS=1 DESTDIR="%{install-root}" prefix="%{prefix}"

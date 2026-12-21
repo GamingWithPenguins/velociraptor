@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: srht:~exec64/imv
-  track: v4.*
-  ref: v4.5.0-0-g8d2e1a9c4b07
+  track: "v5.*"
+  ref: v5.0.1-0-gbdec0e527be289e08c3a70c8719a85994d26bd4d
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

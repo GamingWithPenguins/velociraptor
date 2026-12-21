@@ -5,10 +5,12 @@ description: |
 
 sources:
 - kind: tar
-  url: steam:steam_1.0.0.81.tar.gz
-  ref: 9d42e81b60c7a5f32910e48b51d7c920a1f4e8b3c291076a5d4e3f21b8c90a12
+  url: steam:steam_1.0.0.87.tar.gz
+  ref: 649375d2f9377f8009aaf3e2ff09978041eb9114897d9c5a3886f1d82e27ba1f
 
 build-depends:
+- junction: junctions/freedesktop-sdk.bst
+  filename: public-stacks/buildsystem-make.bst
 - core/base-platform.bst
 - deps/steam-compat-i686.bst
 

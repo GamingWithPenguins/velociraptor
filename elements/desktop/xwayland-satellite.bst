@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: github:Supreeeme/xwayland-satellite.git
-  track: v0.7.*
-  ref: v0.7.1-0-g51fa83c20d7e
+  track: "v0.8.*"
+  ref: v0.8.3-0-gb83eab900644e4c7c77982ce3d44cb490f0c5e1d
 - kind: cargo2
 
 build-depends:

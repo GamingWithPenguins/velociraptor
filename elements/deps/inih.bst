@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: github:benhoyt/inih.git
-  track: r58
-  ref: r58-0-g18c2a9e0f411
+  track: "r*"
+  ref: r63-0-g611ab51f8dd7ec583543815b0de693495045fbf8
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:sass/libsass.git
   track: 3.6.*
-  ref: 3.6.6-0-g41d2e8b0a512
+  ref: 3.6.6-0-g7037f03fabeb2b18b5efa84403f5a6d7a990f460
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:ValveSoftware/steam-devices.git
   track: master
-  ref: 20240522-0-g71a9c2e8d104
+  ref: 22ec85e5ff5ea2e15c56d71a41bcbef46356cd60
 
 build-depends:
 - core/base-platform.bst

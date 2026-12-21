@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: gnome:gvfs.git
   track: 1.56.*
-  ref: 1.56.1-0-g77e3a1c9f012
+  ref: 1.56.3-0-g6693c8b16f98b6d2711f6b3666433b0234db6302
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

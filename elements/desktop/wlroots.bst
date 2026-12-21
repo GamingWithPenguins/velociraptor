@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: freedesktop:wlroots/wlroots.git
   track: "0.20.*"
-  ref: 0.20.1-0-g6d491c8f2b14
+  ref: 0.20.3-0-g4748d7d6088bf598e8f0858f128b9d2c99f3f6e0
 - kind: patch
   path: patches/common/wlroots-umbriel-quirks.patch
 
@@ -27,12 +27,14 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/xorg-lib-xcb.bst
 - junction: junctions/freedesktop-sdk.bst
-  filename: components/seatd.bst
+  filename: components/libseat.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/xwayland.bst
 
 runtime-depends:
 - core/base-platform.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/libseat.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/libxkbcommon.bst
 - junction: junctions/freedesktop-sdk.bst

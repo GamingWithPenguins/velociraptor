@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:casey/just.git
   track: "1.*"
-  ref: 1.40.0-0-g8e1a2b3c4d5f
+  ref: 1.60.0-0-gdebd90f78f42da6b74bfd405435ed4c9fe5d84dd
 - kind: cargo2
 - kind: local
   path: files/ujust/ujust

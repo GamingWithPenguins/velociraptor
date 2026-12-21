@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:coreos/bootupd.git
   track: v0.2.*
-  ref: v0.2.25-0-g7c81e4a0d912
+  ref: v0.2.36-0-g92e67c02eab3839b4dca7139a9c7c7fcaf4feee0
 - kind: cargo2
 
 build-depends:
@@ -17,16 +17,14 @@ build-depends:
   filename: public-stacks/buildsystem-make.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
-- junction: junctions/freedesktop-sdk.bst
-  filename: components/efibootmgr.bst
+- deps/efibootmgr.bst
 - core/base-platform.bst
 
 runtime-depends:
 - core/base-platform.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
-- junction: junctions/freedesktop-sdk.bst
-  filename: components/efibootmgr.bst
+- deps/efibootmgr.bst
 
 config:
   build-commands:
@@ -34,7 +32,7 @@ config:
     cargo build --release --offline
   install-commands:
   - |
-    make install DESTDIR="%{install-root}" PREFIX="%{prefix}"
+    make install install-systemd-unit DESTDIR="%{install-root}" PREFIX="%{prefix}"
     EFI_ARCH="x64"
     EFI_UPDATES="%{install-root}%{indep-libdir}/bootupd/updates"
     EFI_SRC="%{indep-libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"

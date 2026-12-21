@@ -6,8 +6,8 @@ description: |
 sources:
 - kind: git_repo
   url: github:noctalia-dev/umbriel.git
-  track: main
-  ref: v0.4.2-0-ga7e291d4c801
+  track: "v*.*.*"
+  ref: v1.1.0-0-g612abd99c7713c36c07567bd1126533b5c75dc48
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst
@@ -33,4 +33,5 @@ runtime-depends:
 variables:
   meson-local: >-
     -Dcpp_std=c++23
+    -Dinit=systemd
     -Dbuildtype=release

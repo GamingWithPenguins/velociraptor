@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:FeralInteractive/gamemode.git
   track: 1.8.*
-  ref: 1.8.2-0-g39c8e1a2b407
+  ref: 1.8.2-0-gc54d6d4243b0dd0afcb49f2c9836d432da171a2b
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

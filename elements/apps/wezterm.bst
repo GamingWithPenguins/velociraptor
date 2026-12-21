@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:wezterm/wezterm.git
   track: main
-  ref: 20240203-110809-5046fc22-0-g5046fc221a8e
+  ref: 20240203-110809-5046fc22-0-g5046fc225992db6ba2ef8812743fadfdfe4b184a
 - kind: cargo2
 
 build-depends:

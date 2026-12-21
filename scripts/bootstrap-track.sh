@@ -10,7 +10,16 @@ bst -o arch "${ARCH}" source track \
   junctions/buildstream-plugins.bst \
   junctions/bst-plugins-community.bst
 
-echo "==> Step 2: Tracking all upstream git_repo, tar, and cargo2 sources across velociraptor"
+echo "==> Step 2: Tracking cargo2 Cargo.lock crate manifests (and refreshing upstream refs) across velociraptor"
+bst -o arch "${ARCH}" source track \
+  core/bootloader.bst \
+  core/bootc.bst \
+  core/ujust.bst \
+  login/greetd.bst \
+  desktop/xwayland-satellite.bst \
+  apps/wezterm.bst
+
+echo "==> Step 3: Optionally refresh all remaining trackable git_repo / pypi sources"
 bst -o arch "${ARCH}" source track --deps all oci/bootc-image.bst
 
 echo "==> All element refs and Cargo.lock crate checksums are now pinned for GitHub publication."

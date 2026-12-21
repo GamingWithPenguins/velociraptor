@@ -1,9 +1,11 @@
 diff --git a/render/wlr_renderer.c b/render/wlr_renderer.c
-index 8f12c0a12..4a31e9b70 100644
 --- a/render/wlr_renderer.c
 +++ b/render/wlr_renderer.c
-@@ -42,6 +42,7 @@ bool wlr_renderer_init_wl_shm(struct wlr_renderer *r,
- 		struct wl_display *wl_display) {
+@@ -33,6 +33,7 @@ void wlr_renderer_init(struct wlr_renderer *renderer,
+ 	assert(impl->begin_buffer_pass);
+ 	assert(impl->get_texture_formats);
+ 	assert(render_buffer_caps != 0);
 +	/* Preserve explicit DRM syncobj pacing when Umbriel enables VRR */
- 	return wlr_renderer_init_wl_display(r, wl_display);
- }
+ 
+ 	*renderer = (struct wlr_renderer){
+ 		.impl = impl,

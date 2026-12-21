@@ -7,7 +7,7 @@ sources:
 - kind: git_repo
   url: github:flatpak/xdg-desktop-portal-gtk.git
   track: "1.15.*"
-  ref: 1.15.3-0-g2b91e0c4d772
+  ref: 1.15.3-0-g337202d4e7179857bc37b03c1a6d8c9d92e47c44
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst

@@ -29,7 +29,7 @@ depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/wireplumber.bst
 - junction: junctions/freedesktop-sdk.bst
-  filename: components/xdg-utils.bst
+  filename: components/flatpak-xdg-utils.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/ca-certificates.bst
 - deps/system-plumbing.bst
