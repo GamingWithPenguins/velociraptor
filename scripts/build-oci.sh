@@ -7,11 +7,11 @@ TAG="${1:-latest}"
 OUT_DIR="./out/oci"
 
 echo "==> Building velociraptor (${ARCH}) via BuildStream 2"
-bst -o arch "${ARCH}" build oci/bootc-image.bst
+bst -o target_arch "${ARCH}" build oci/bootc-image.bst
 
 rm -rf "${OUT_DIR}"
 mkdir -p "${OUT_DIR}"
-bst -o arch "${ARCH}" artifact checkout --directory "${OUT_DIR}" oci/bootc-image.bst
+bst -o target_arch "${ARCH}" artifact checkout --directory "${OUT_DIR}" oci/bootc-image.bst
 
 echo "==> Checked out OCI image layout at: ${OUT_DIR}"
 
