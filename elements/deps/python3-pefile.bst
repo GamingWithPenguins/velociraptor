@@ -5,6 +5,7 @@ description: |
 
 sources:
 - kind: pypi
+  url: "pypi:"
   name: pefile
   ref:
     sha256sum: 3ff6c5d8b43e8c37bb6e6dd5085658d658a7a0bdcd20b6a07b1fcfc1c4e9d632
