@@ -5,7 +5,7 @@ default:
   @just --list
 
 validate:
-  bst -o arch {{arch}} show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
+  bst -o target_arch {{arch}} show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
 
 lint:
   ./scripts/rechunk-oci.sh ./out/oci ./out/oci-rechunked
@@ -35,7 +35,7 @@ push tag="latest": rechunk
   PUSH=1 ./scripts/build-oci.sh {{tag}}
 
 shell element="desktop/umbriel.bst":
-  bst -o arch {{arch}} shell {{element}}
+  bst -o target_arch {{arch}} shell {{element}}
 
 show-closure:
   bst show --deps all --format '%{name} (%{kind})' oci/bootc-image.bst
