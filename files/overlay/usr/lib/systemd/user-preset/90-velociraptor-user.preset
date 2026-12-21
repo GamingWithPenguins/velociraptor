@@ -1,0 +1,5 @@
+enable gamemoded.service
+enable pipewire.socket
+enable pipewire.service
+enable pipewire-pulse.socket
+enable wireplumber.service

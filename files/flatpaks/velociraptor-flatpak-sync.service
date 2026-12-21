@@ -1,13 +1,18 @@
 [Unit]
 Description=Install default Flathub application suite
 After=network-online.target velociraptor-flathub-remote.service
-Wants=network-online.target velociraptor-flathub-remote.service
+Requires=velociraptor-flathub-remote.service
+Wants=network-online.target
 ConditionPathExists=!/var/lib/flatpak/.velociraptor-defaults-installed
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c 'xargs -r /usr/bin/flatpak install --system --noninteractive --or-update flathub < /etc/flatpak/default-flatpaks.list && touch /var/lib/flatpak/.velociraptor-defaults-installed'
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=900
+StandardOutput=journal
+ExecStart=/bin/sh -c 'grep -vE "^(#|$)" /etc/flatpak/default-flatpaks.list | xargs -r /usr/bin/flatpak install --system --noninteractive --or-update flathub && touch /var/lib/flatpak/.velociraptor-defaults-installed'
 
 [Install]
 WantedBy=multi-user.target

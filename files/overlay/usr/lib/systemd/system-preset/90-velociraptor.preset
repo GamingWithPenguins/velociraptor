@@ -3,7 +3,7 @@ enable cups.service
 enable cups.socket
 enable NetworkManager.service
 enable bluetooth.service
-enable gamemoded.service
+enable velociraptor-zram.service
 enable bootc-fetch-apply-updates.timer
 enable velociraptor-flathub-remote.service
 enable velociraptor-flatpak-sync.service

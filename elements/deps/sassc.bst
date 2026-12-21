@@ -18,3 +18,6 @@ build-depends:
 runtime-depends:
 - deps/libsass.bst
 - core/base-platform.bst
+
+environment:
+  SASSC_VERSION: "3.6.2"

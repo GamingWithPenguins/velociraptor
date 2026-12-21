@@ -16,3 +16,6 @@ build-depends:
 
 runtime-depends:
 - core/base-platform.bst
+
+environment:
+  LIBSASS_VERSION: "3.6.6"

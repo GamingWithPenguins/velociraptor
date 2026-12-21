@@ -7,9 +7,14 @@ ConditionPathExists=!/var/home/linuxbrew/.linuxbrew/.velociraptor-brew-ready
 [Service]
 Type=oneshot
 User=linuxbrew
+Group=linuxbrew
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=600
+StandardOutput=journal
 Environment=NONINTERACTIVE=1
 Environment=HOME=/var/home/linuxbrew
-ExecStart=/bin/bash -c 'if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash; fi && /home/linuxbrew/.linuxbrew/bin/brew bundle --file=/etc/brew/Brewfile --no-upgrade && ln -sf nvim /home/linuxbrew/.linuxbrew/bin/vi && ln -sf nvim /home/linuxbrew/.linuxbrew/bin/vim && touch /var/home/linuxbrew/.linuxbrew/.velociraptor-brew-ready'
+ExecStart=/bin/bash -c 'mkdir -p /var/home/linuxbrew/.linuxbrew && if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash; fi && /home/linuxbrew/.linuxbrew/bin/brew bundle --file=/etc/brew/Brewfile --no-upgrade && ln -sf nvim /home/linuxbrew/.linuxbrew/bin/vi && ln -sf nvim /home/linuxbrew/.linuxbrew/bin/vim && touch /var/home/linuxbrew/.linuxbrew/.velociraptor-brew-ready'
 
 [Install]
 WantedBy=multi-user.target

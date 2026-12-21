@@ -16,3 +16,6 @@ build-depends:
 
 runtime-depends:
 - core/base-platform.bst
+
+variables:
+  autogen: "%{conf-root}/autogen.sh -s -b"

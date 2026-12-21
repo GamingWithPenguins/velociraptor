@@ -4,6 +4,12 @@ set -euo pipefail
 IN_OCI="${1:-./out/oci}"
 OUT_OCI="${2:-./out/oci-rechunked}"
 TARGET_LAYERS="${TARGET_LAYERS:-120}"
+LINT_TAG="localhost/velociraptor-lint:latest"
+
+if [[ ! -f "${IN_OCI}/oci-layout" ]]; then
+  echo "error: ${IN_OCI} is not a checked-out OCI directory (missing oci-layout)" >&2
+  exit 1
+fi
 
 rm -rf "${OUT_OCI}"
 mkdir -p "${OUT_OCI}"
@@ -16,6 +22,10 @@ else
 fi
 
 echo "==> Running bootc container lint validation"
-if command -v podman >/dev/null 2>&1; then
-  podman run --rm "oci:${OUT_OCI}" bootc container lint
+if command -v podman >/dev/null 2>&1 && command -v skopeo >/dev/null 2>&1; then
+  skopeo copy "oci:${OUT_OCI}" "containers-storage:${LINT_TAG}"
+  trap 'podman rmi -f "${LINT_TAG}" >/dev/null 2>&1 || true' EXIT
+  podman run --rm --entrypoint /usr/bin/bootc "${LINT_TAG}" container lint
+else
+  echo "warn: podman + skopeo not both available; skipping container lint."
 fi

@@ -31,5 +31,7 @@ depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/flatpak-xdg-utils.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/bluez.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/ca-certificates.bst
 - deps/system-plumbing.bst

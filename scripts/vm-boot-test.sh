@@ -4,6 +4,8 @@ set -euo pipefail
 MODE="${1:-boot-test}"
 OCI_DIR="./out/oci-rechunked"
 [[ -d "${OCI_DIR}" ]] || OCI_DIR="./out/oci"
+DISK_IMG="./out/disk/velociraptor.raw"
+LOCAL_REF="localhost/velociraptor-vm:test"
 
 echo "==> Running velociraptor VM mode: ${MODE}"
 case "${MODE}" in
@@ -16,10 +18,17 @@ case "${MODE}" in
     ;;
   disk)
     mkdir -p ./out/disk
-    bootc install to-disk --via-loopback "./out/disk/velociraptor.raw"
+    truncate -s 20G "${DISK_IMG}"
+    skopeo copy "oci:${OCI_DIR}" "containers-storage:${LOCAL_REF}"
+    podman run --rm --privileged --pid=host \
+      -v /dev:/dev \
+      -v "$(pwd)/out/disk:/output" \
+      --security-opt label=type:unconfined_t \
+      --entrypoint /usr/bin/bootc \
+      "${LOCAL_REF}" install to-disk --via-loopback --filesystem btrfs "/output/velociraptor.raw"
     exec qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
       -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/ovmf/OVMF_CODE.fd \
-      -drive format=raw,file="./out/disk/velociraptor.raw"
+      -drive format=raw,file="${DISK_IMG}"
     ;;
   *)
     echo "Usage: $0 [boot-fast|boot-test|disk]" >&2

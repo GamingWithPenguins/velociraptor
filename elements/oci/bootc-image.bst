@@ -15,7 +15,7 @@ config:
     layer:
     - system/os-compose.bst
     config:
-      Exec:
+      Entrypoint:
       - "/sbin/init"
       Labels:
         containers.bootc: "1"
