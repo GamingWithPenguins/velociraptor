@@ -15,6 +15,8 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/xdg-portal-interfaces.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/xdg-desktop-portal.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/glib.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/fontconfig.bst
