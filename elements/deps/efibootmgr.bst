@@ -13,6 +13,8 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: public-stacks/buildsystem-make.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/pkg-config.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/efivar.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/popt.bst
@@ -29,5 +31,8 @@ variables:
   make-args: >-
     EFIDIR="velociraptor"
     EFI_LOADER=systemd-bootx64.efi
-    PREFIX="%{prefix}"
+    prefix="%{prefix}"
+    sbindir="%{sbindir}"
     libdir="%{libdir}"
+    mandir="%{mandir}"
+    CPPFLAGS="-Wno-error"
