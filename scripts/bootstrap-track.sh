@@ -14,8 +14,7 @@ bst -o target_arch "${ARCH}" source track \
   core/bootc.bst \
   core/ujust.bst \
   login/greetd.bst \
-  desktop/xwayland-satellite.bst \
-  apps/wezterm.bst
+  desktop/xwayland-satellite.bst
 
 echo "==> Step 3: Refreshing remaining trackable git_repo / pypi sources"
 bst -o target_arch "${ARCH}" source track --deps all oci/bootc-image.bst

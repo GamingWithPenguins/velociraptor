@@ -2,7 +2,7 @@
 default_view = "list"
 show_hidden = false
 show_preview = true
-terminal = "wezterm"
+terminal = "foot"
 archive_manager = "flatpak run org.gnome.FileRoller"
 
 [appearance]

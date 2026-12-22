@@ -23,7 +23,7 @@ border_size = 2
 # shadow_enabled = true
 
 [binds]
-"Super+Return" = "spawn wezterm"
+"Super+Return" = "spawn foot"
 "Super+E" = "spawn luciole"
 "Super+B" = "spawn zen-browser"
 "Super+Space" = "spawn noctalia msg launcher toggle"

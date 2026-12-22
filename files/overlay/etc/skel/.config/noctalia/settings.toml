@@ -21,7 +21,7 @@ builtin_ids = [
   "gtk3",
   "gtk4",
   "zen-browser",
-  "wezterm",
+  "foot",
 ]
 
 [theme.flatpak]

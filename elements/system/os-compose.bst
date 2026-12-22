@@ -19,7 +19,7 @@ build-depends:
 - desktop/adw-gtk3.bst
 - desktop/papirus-icon-theme.bst
 - desktop/portals-stack.bst
-- apps/wezterm.bst
+- apps/foot.bst
 - apps/luciole.bst
 - apps/imv.bst
 - apps/zen-browser.bst
