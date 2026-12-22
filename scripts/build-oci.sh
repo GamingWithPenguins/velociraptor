@@ -6,6 +6,23 @@ REGISTRY="ghcr.io/velociraptor-os/velociraptor"
 TAG="${1:-latest}"
 OUT_DIR="./out/oci"
 
+cleanup_buildbox() {
+  for sig in TERM KILL; do
+    for p in /proc/[0-9]*/comm; do
+      [ -r "${p}" ] || continue
+      read -r name < "${p}" || continue
+      case "${name}" in
+        buildbox-casd|buildbox-fuse|bwrap)
+          pid="${p#/proc/}"
+          kill -"${sig}" "${pid%/comm}" 2>/dev/null || true
+          ;;
+      esac
+    done
+    [ "${sig}" = "TERM" ] && sleep 2 || true
+  done
+}
+trap cleanup_buildbox EXIT
+
 echo "==> Building velociraptor (${ARCH}) via BuildStream 2"
 bst -o target_arch "${ARCH}" build oci/bootc-image.bst
 

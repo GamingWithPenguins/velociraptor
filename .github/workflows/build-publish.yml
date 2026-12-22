@@ -15,6 +15,7 @@ permissions:
 jobs:
   build-bst-oci:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     container:
       image: registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229
       options: --privileged
@@ -30,8 +31,36 @@ jobs:
           restore-keys: bst-cas-x86_64-
 
       - name: Build single unified gaming bootc OCI image via BuildStream 2
+        env:
+          RUNNER_TRACKING_ID: ""
         run: |
           ./scripts/build-oci.sh testing
+
+      - name: Stop BuildStream & buildbox daemons
+        if: always()
+        run: |
+          for sig in TERM KILL; do
+            for p in /proc/[0-9]*/comm; do
+              [ -r "${p}" ] || continue
+              read -r name < "${p}" || continue
+              case "${name}" in
+                buildbox-casd|buildbox-fuse|bwrap)
+                  pid="${p#/proc/}"
+                  kill -"${sig}" "${pid%/comm}" 2>/dev/null || true
+                  ;;
+              esac
+            done
+            [ "${sig}" = "TERM" ] && sleep 2 || true
+          done
+
+      - name: Upload BuildStream logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: velociraptor-bst-logs
+          path: ~/.cache/buildstream/logs
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Upload checked-out OCI directory artifact
         uses: actions/upload-artifact@v7
