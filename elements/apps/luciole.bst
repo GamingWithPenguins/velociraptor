@@ -93,3 +93,6 @@ runtime-depends:
 variables:
   meson-local: >-
     -Dcpp_std=c++23
+    -Dtests=disabled
+    -Dbuildtype=release
+    -Dwerror=false

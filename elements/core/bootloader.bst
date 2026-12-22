@@ -868,4 +868,19 @@ config:
     [ -f "${EFI_SRC}" ] || EFI_SRC="%{libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"
     install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/systemd/systemd-boot${EFI_ARCH}.efi"
     install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/BOOT/BOOT${EFI_ARCH^^}.EFI"
-    "%{install-root}%{bindir}/bootupctl" backend generate-update-metadata "%{install-root}"
+    SYSTEMD_VER="$(systemctl --version | awk 'NR==1{print $2}')"
+    [ -n "${SYSTEMD_VER}" ] || SYSTEMD_VER="$(pkg-config --modversion systemd || echo 258)"
+    BUILD_TS="$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y-%m-%dT%H:%M:%SZ)"
+    cat <<EOF > "${EFI_UPDATES}/EFI.json"
+    {
+      "timestamp": "${BUILD_TS}",
+      "version": "systemd-boot-${SYSTEMD_VER}",
+      "versions": [
+        {
+          "name": "systemd-boot",
+          "rpm_evr": "${SYSTEMD_VER}"
+        }
+      ],
+      "default-bootloader": "Systemd"
+    }
+    EOF
