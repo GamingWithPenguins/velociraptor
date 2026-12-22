@@ -16,10 +16,13 @@ jobs:
   build-bst-oci:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    container:
-      image: registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229
-      options: --privileged
     steps:
+      - name: Free host disk space for BuildStream CAS & kernel build
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h
+          free -h
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -31,27 +34,34 @@ jobs:
           restore-keys: bst-cas-x86_64-
 
       - name: Build single unified gaming bootc OCI image via BuildStream 2
-        env:
-          RUNNER_TRACKING_ID: ""
         run: |
-          ./scripts/build-oci.sh testing
+          mkdir -p "${HOME}/.cache/buildstream"
+          docker rm -f bst2-build 2>/dev/null || true
+          docker run --rm --privileged --name bst2-build \
+            -v "${GITHUB_WORKSPACE}:/workspace" \
+            -v "${HOME}/.cache/buildstream:/github/home/.cache/buildstream" \
+            -w /workspace \
+            -e HOME=/github/home \
+            -e CARGO_BUILD_JOBS=2 \
+            registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229 \
+            bash -c '
+              set -euo pipefail
+              mkdir -p /github/home/.config
+              cat <<EOF > /github/home/.config/buildstream.conf
+          scheduler:
+            builders: 2
+          build:
+            max-jobs: 2
+          EOF
+              ./scripts/build-oci.sh testing
+            '
 
-      - name: Stop BuildStream & buildbox daemons
+      - name: Clean up container & restore workspace permissions
         if: always()
         run: |
-          for sig in TERM KILL; do
-            for p in /proc/[0-9]*/comm; do
-              [ -r "${p}" ] || continue
-              read -r name < "${p}" || continue
-              case "${name}" in
-                buildbox-casd|buildbox-fuse|bwrap)
-                  pid="${p#/proc/}"
-                  kill -"${sig}" "${pid%/comm}" 2>/dev/null || true
-                  ;;
-              esac
-            done
-            [ "${sig}" = "TERM" ] && sleep 2 || true
-          done
+          docker rm -f bst2-build 2>/dev/null || true
+          docker rmi registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229 2>/dev/null || true
+          sudo chown -R "$(id -u):$(id -g)" "${HOME}/.cache/buildstream" ./out 2>/dev/null || true
 
       - name: Upload BuildStream logs on failure
         if: failure()
@@ -62,26 +72,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
-      - name: Upload checked-out OCI directory artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: velociraptor-oci
-          path: ./out/oci
-          retention-days: 1
-
-  rechunk-and-publish:
-    needs: build-bst-oci
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Download built OCI directory
-        uses: actions/download-artifact@v8
-        with:
-          name: velociraptor-oci
-          path: ./out/oci
-
       - name: Install syft & cosign
         uses: anchore/sbom-action/download-syft@v0
       - uses: sigstore/cosign-installer@v4.1.4
@@ -89,6 +79,7 @@ jobs:
       - name: Rechunk OCI image into delta-friendly layers & lint
         run: |
           ./scripts/rechunk-oci.sh ./out/oci ./out/oci-rechunked
+          rm -rf ./out/oci
 
       - name: Generate SPDX SBOM with syft
         run: |
@@ -103,6 +94,6 @@ jobs:
 
       - name: Push OCI image & sign with cosign
         run: |
-          skopeo copy oci:./out/oci-rechunked "docker://ghcr.io/velociraptor-os/velociraptor:testing"
+          REGISTRY_AUTH_FILE="${HOME}/.docker/config.json" skopeo copy oci:./out/oci-rechunked "docker://ghcr.io/velociraptor-os/velociraptor:testing"
           cosign sign --yes "ghcr.io/velociraptor-os/velociraptor:testing"
           cosign attest --yes --predicate ./out/velociraptor.spdx.json --type spdxjson "ghcr.io/velociraptor-os/velociraptor:testing"
