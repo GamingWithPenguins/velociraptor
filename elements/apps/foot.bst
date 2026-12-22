@@ -27,8 +27,6 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/python3.bst
 - junction: junctions/freedesktop-sdk.bst
-  filename: bootstrap/ncurses.bst
-- junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
 
 runtime-depends:
@@ -50,6 +48,6 @@ variables:
     -Dgrapheme-clustering=disabled
     -Dtests=false
     -Dutmp-backend=none
-    -Dterminfo=enabled
+    -Dterminfo=disabled
     -Dsystemd-units-dir=%{indep-libdir}/systemd/user
     -Dbuildtype=release
