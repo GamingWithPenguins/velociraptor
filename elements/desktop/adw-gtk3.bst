@@ -1,18 +1,22 @@
-kind: meson
+kind: manual
 
 description: |
   adw-gtk3 & adw-gtk3-dark GTK3 port of libadwaita, retained as Noctalia's dynamic GTK target.
 
 sources:
-- kind: git_repo
-  url: github:lassekongo83/adw-gtk3.git
-  track: "v*"
-  ref: v6.5-0-g34a69db97369475e931b10ce699d0be2307a5def
+- kind: tar
+  url: github:lassekongo83/adw-gtk3/releases/download/v6.5/adw-gtk3v6.5.tar.xz
+  ref: a81780fadfc432be0fc3d89c4ebb41aa28e4f032d42c36f9789c57dd10cfa41c
+  base-dir: ""
 
 build-depends:
-- junction: junctions/freedesktop-sdk.bst
-  filename: public-stacks/buildsystem-meson.bst
-- deps/desktop-libs.bst
+- core/base-platform.bst
 
 runtime-depends:
 - deps/desktop-libs.bst
+
+config:
+  install-commands:
+  - |
+    mkdir -p "%{install-root}%{datadir}/themes"
+    cp -a adw-gtk3 adw-gtk3-dark "%{install-root}%{datadir}/themes/"
