@@ -863,13 +863,14 @@ config:
   - |
     make install install-systemd-unit DESTDIR="%{install-root}" PREFIX="%{prefix}" LIBEXECDIR="%{libexecdir}"
     EFI_ARCH="x64"
+    EFI_BOOT_ARCH="X64"
     EFI_UPDATES="%{install-root}%{indep-libdir}/bootupd/updates"
     EFI_SRC="%{indep-libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"
     [ -f "${EFI_SRC}" ] || EFI_SRC="%{libdir}/systemd/boot/efi/systemd-boot${EFI_ARCH}.efi"
     install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/systemd/systemd-boot${EFI_ARCH}.efi"
-    install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/BOOT/BOOT${EFI_ARCH^^}.EFI"
-    SYSTEMD_VER="$(systemctl --version | awk 'NR==1{print $2}')"
-    [ -n "${SYSTEMD_VER}" ] || SYSTEMD_VER="$(pkg-config --modversion systemd || echo 258)"
+    install -Dm644 "${EFI_SRC}" "${EFI_UPDATES}/EFI/BOOT/BOOT${EFI_BOOT_ARCH}.EFI"
+    SYSTEMD_VER="$(systemctl --version 2>/dev/null | awk 'NR==1{print $2}' || true)"
+    [ -n "${SYSTEMD_VER}" ] || SYSTEMD_VER="$(pkg-config --modversion systemd 2>/dev/null || echo 258)"
     BUILD_TS="$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y-%m-%dT%H:%M:%SZ)"
     cat <<EOF > "${EFI_UPDATES}/EFI.json"
     {
