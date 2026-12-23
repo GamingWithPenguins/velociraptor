@@ -94,12 +94,30 @@ config:
     EFI_ARCH="x64"
     EFI_STUB="%{indep-libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
     [ -f "${EFI_STUB}" ] || EFI_STUB="%{libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
+    [ -f "${EFI_STUB}" ] || { echo "error: EFI stub not found: ${EFI_STUB}" >&2; exit 1; }
     DRACUT_TMP="%{build-root}/.dracut-tmp"
     mkdir -p "${DRACUT_TMP}"
+    cat <<'EOF' > "${DRACUT_TMP}/os-release"
+    NAME="velociraptor"
+    PRETTY_NAME="velociraptor Gaming (Freedesktop + Noctalia)"
+    ID=velociraptor
+    ID_LIKE=freedesktop-sdk
+    VERSION="1.0 (Rolling)"
+    VERSION_ID=1.0
+    VARIANT="Umbriel Gaming"
+    VARIANT_ID=gaming
+    DEFAULT_HOSTNAME=velociraptor
+    HOME_URL="https://github.com/velociraptor-os/velociraptor"
+    SUPPORT_URL="https://github.com/velociraptor-os/velociraptor/issues"
+    BUG_REPORT_URL="https://github.com/velociraptor-os/velociraptor/issues"
+    IMAGE_ID=velociraptor
+    OSTREE_VERSION=1.0
+    EOF
     TMPDIR="${DRACUT_TMP}" ukify build \
       --linux="%{install-root}%{indep-libdir}/modules/${KVER}/vmlinuz" \
       --initrd="%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img" \
       --stub="${EFI_STUB}" \
+      --os-release=@"${DRACUT_TMP}/os-release" \
       --uname="${KVER}" \
       --cmdline="rw quiet splash systemd.show_status=auto" \
       --output="%{install-root}%{indep-libdir}/modules/${KVER}/uki.efi"
