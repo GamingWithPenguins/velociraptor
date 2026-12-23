@@ -23,9 +23,13 @@ fi
 
 echo "==> Running bootc container lint validation"
 if command -v podman >/dev/null 2>&1 && command -v skopeo >/dev/null 2>&1; then
-  skopeo copy "oci:${OUT_OCI}" "containers-storage:${LINT_TAG}"
-  trap 'podman rmi -f "${LINT_TAG}" >/dev/null 2>&1 || true' EXIT
-  podman run --rm --entrypoint /usr/bin/bootc "${LINT_TAG}" container lint
+  SUDO=""
+  if [[ "$(id -u)" -ne 0 ]] && command -v sudo >/dev/null 2>&1; then
+    SUDO="sudo"
+  fi
+  ${SUDO} skopeo copy "oci:${OUT_OCI}" "containers-storage:${LINT_TAG}"
+  trap '${SUDO} podman rmi -f "${LINT_TAG}" >/dev/null 2>&1 || true' EXIT
+  ${SUDO} podman run --rm --entrypoint /usr/bin/bootc "${LINT_TAG}" container lint
 else
   echo "warn: podman + skopeo not both available; skipping container lint."
 fi

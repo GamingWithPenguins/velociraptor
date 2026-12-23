@@ -17,10 +17,14 @@ case "${MODE}" in
       "systemctl is-system-running --wait && bootc status"
     ;;
   disk)
+    SUDO=""
+    if [[ "$(id -u)" -ne 0 ]] && command -v sudo >/dev/null 2>&1; then
+      SUDO="sudo"
+    fi
     mkdir -p ./out/disk
     truncate -s 20G "${DISK_IMG}"
-    skopeo copy "oci:${OCI_DIR}" "containers-storage:${LOCAL_REF}"
-    podman run --rm --privileged --pid=host \
+    ${SUDO} skopeo copy "oci:${OCI_DIR}" "containers-storage:${LOCAL_REF}"
+    ${SUDO} podman run --rm --privileged --pid=host \
       -v /dev:/dev \
       -v "$(pwd)/out/disk:/output" \
       --security-opt label=type:unconfined_t \
