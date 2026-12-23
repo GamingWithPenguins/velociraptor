@@ -68,13 +68,14 @@ config:
     make INSTALL_MOD_PATH="%{install-root}%{prefix}" modules_install
   - |
     KVER=$(make -s kernelrelease)
-    mkdir -p /var/tmp
+    DRACUT_TMP="%{build-root}/.dracut-tmp"
+    mkdir -p "${DRACUT_TMP}"
     DRACUT_EXTRA=""
     if [ -d "%{indep-libdir}/dracut/modules.d/98ostree" ] || [ -d "%{libdir}/dracut/modules.d/98ostree" ]; then
       DRACUT_EXTRA="--add ostree"
     fi
-    dracut --no-hostonly --no-hostonly-cmdline --force \
-      --tmpdir /var/tmp \
+    TMPDIR="${DRACUT_TMP}" dracut --no-hostonly --no-hostonly-cmdline --force \
+      --tmpdir "${DRACUT_TMP}" \
       --conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf" \
       --kmoddir "%{install-root}%{indep-libdir}/modules/${KVER}" \
       --kver "${KVER}" ${DRACUT_EXTRA} \
@@ -84,10 +85,13 @@ config:
     EFI_ARCH="x64"
     EFI_STUB="%{indep-libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
     [ -f "${EFI_STUB}" ] || EFI_STUB="%{libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
-    ukify build \
+    DRACUT_TMP="%{build-root}/.dracut-tmp"
+    mkdir -p "${DRACUT_TMP}"
+    TMPDIR="${DRACUT_TMP}" ukify build \
       --linux="%{install-root}%{indep-libdir}/modules/${KVER}/vmlinuz" \
       --initrd="%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img" \
       --stub="${EFI_STUB}" \
       --uname="${KVER}" \
       --cmdline="rw quiet splash systemd.show_status=auto" \
       --output="%{install-root}%{indep-libdir}/modules/${KVER}/uki.efi"
+    rm -rf "${DRACUT_TMP}"
