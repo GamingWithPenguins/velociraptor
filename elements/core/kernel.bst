@@ -49,7 +49,7 @@ config:
     make defconfig
     ARCH=x86_64 scripts/kconfig/merge_config.sh -m .config "%{build-root}/velociraptor-x86_64.config"
     make olddefconfig
-    make -j"${MAXJOBS}" bzImage modules
+    make -j"${JOBS:-${MAXJOBS:-2}}" bzImage modules
   install-commands:
   - |
     KVER=$(make -s kernelrelease)
