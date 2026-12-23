@@ -32,6 +32,16 @@ build-depends:
   filename: components/systemd.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd-ukify.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/openssl.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/elfutils.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/perl.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/zstd.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/cpio.bst
 - core/base-platform.bst
 
 runtime-depends:

@@ -10,14 +10,3 @@ diff --git a/kernel/Kconfig.hz b/kernel/Kconfig.hz
  	help
  	 Allows the configuration of the timer frequency. It is customary
  	 to have the timer interrupt run at 1000 Hz but 100 Hz may be more
-diff --git a/drivers/hid/usbhid/hid-core.c b/drivers/hid/usbhid/hid-core.c
---- a/drivers/hid/usbhid/hid-core.c
-+++ b/drivers/hid/usbhid/hid-core.c
-@@ -39,6 +39,7 @@
- /*
-  * Module parameters.
-  */
-+static int velociraptor_gaming_hid = 1;
- 
- static unsigned int hid_mousepoll_interval;
- module_param_named(mousepoll, hid_mousepoll_interval, uint, 0644);
