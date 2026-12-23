@@ -29,6 +29,10 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/dracut.bst
 - junction: junctions/freedesktop-sdk.bst
+  filename: components/cryptsetup.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/lvm2.bst
+- junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd-ukify.bst
@@ -52,6 +56,10 @@ runtime-depends:
   filename: components/kmod.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/dracut.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/cryptsetup.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/lvm2.bst
 
 config:
   build-commands:
@@ -67,6 +75,7 @@ config:
     install -Dm644 "%{build-root}/10-velociraptor-bootc.conf" "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf"
     make INSTALL_MOD_PATH="%{install-root}%{prefix}" modules_install
   - |
+    export PATH="/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
     KVER=$(make -s kernelrelease)
     DRACUT_TMP="%{build-root}/.dracut-tmp"
     mkdir -p "${DRACUT_TMP}"
@@ -74,7 +83,7 @@ config:
     if [ -d "%{indep-libdir}/dracut/modules.d/98ostree" ] || [ -d "%{libdir}/dracut/modules.d/98ostree" ]; then
       DRACUT_EXTRA="--add ostree"
     fi
-    TMPDIR="${DRACUT_TMP}" dracut --no-hostonly --no-hostonly-cmdline --force \
+    TMPDIR="${DRACUT_TMP}" dracut --verbose --no-hostonly --no-hostonly-cmdline --force \
       --tmpdir "${DRACUT_TMP}" \
       --conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf" \
       --kmoddir "%{install-root}%{indep-libdir}/modules/${KVER}" \
