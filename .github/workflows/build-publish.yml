@@ -31,13 +31,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Cache BuildStream CAS & sources
-        uses: actions/cache@v6
+      - name: Restore BuildStream CAS & sources cache
+        id: bst-cache
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cache/buildstream
           key: bst-cas-x86_64-${{ hashFiles('elements/**/*.bst', 'project.conf') }}
           restore-keys: bst-cas-x86_64-
-          save-always: true
 
       - name: Build single unified gaming bootc OCI image via BuildStream 2
         run: |
@@ -67,7 +67,15 @@ jobs:
         run: |
           docker rm -f bst2-build 2>/dev/null || true
           docker rmi registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229 2>/dev/null || true
+          sudo rm -rf "${HOME}/.cache/buildstream/build" "${HOME}/.cache/buildstream/tmp" 2>/dev/null || true
           sudo chown -R "$(id -u):$(id -g)" "${HOME}/.cache/buildstream" ./out 2>/dev/null || true
+
+      - name: Save BuildStream CAS & sources cache
+        if: always() && steps.bst-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/buildstream
+          key: ${{ steps.bst-cache.outputs.cache-primary-key }}
 
       - name: Upload BuildStream logs on failure
         if: failure()
