@@ -108,7 +108,12 @@ jobs:
 
       - name: Push OCI image & sign with cosign
         run: |
-          REGISTRY_AUTH_FILE="${HOME}/.docker/config.json" skopeo copy --digestfile=/tmp/oci.digest oci:./out/oci-rechunked "docker://ghcr.io/velociraptor-os/velociraptor:testing"
+          IMAGE_REF="ghcr.io/velociraptor-os/velociraptor"
+          if [[ "${IMAGE_REF}" == "ghcr.io/velociraptor-os/"* ]]; then
+            IMAGE_REF="ghcr.io/${GITHUB_REPOSITORY,,}"
+          fi
+          echo "==> Pushing & signing ${IMAGE_REF}:testing"
+          REGISTRY_AUTH_FILE="${HOME}/.docker/config.json" skopeo copy --digestfile=/tmp/oci.digest oci:./out/oci-rechunked "docker://${IMAGE_REF}:testing"
           DIGEST=$(cat /tmp/oci.digest)
-          cosign sign --yes "ghcr.io/velociraptor-os/velociraptor@${DIGEST}"
-          cosign attest --yes --predicate ./out/velociraptor.spdx.json --type spdxjson "ghcr.io/velociraptor-os/velociraptor@${DIGEST}"
+          cosign sign --yes "${IMAGE_REF}@${DIGEST}"
+          cosign attest --yes --predicate ./out/velociraptor.spdx.json --type spdxjson "${IMAGE_REF}@${DIGEST}"
