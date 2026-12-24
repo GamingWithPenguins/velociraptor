@@ -13,6 +13,74 @@ build-depends:
 config:
   commands:
   - |
+    rm -rf /layer/run/* /layer/run/.[!.]* /layer/run/..?* 2>/dev/null || true
+    rm -rf /layer/tmp/* /layer/tmp/.[!.]* /layer/tmp/..?* 2>/dev/null || true
+    mkdir -p -m 0755 /layer/run /layer/sysroot /layer/boot /layer/etc /layer/usr/lib/ostree /layer/usr/lib/tmpfiles.d
+    mkdir -p -m 1777 /layer/tmp
+    ln -sfn sysroot/ostree /layer/ostree
+
+    if [ ! -f /layer/usr/lib/ostree/prepare-root.conf ]; then
+      printf '[composefs]
+enabled = yes
+
+[sysroot]
+readonly = true
+'         > /layer/usr/lib/ostree/prepare-root.conf
+    fi
+
+    if [ -d /layer/root ] && [ ! -L /layer/root ]; then
+      rmdir /layer/root 2>/dev/null || true
+    fi
+    if [ ! -e /layer/root ]; then
+      mkdir -p -m 0700 /layer/var/roothome
+      ln -sfn var/roothome /layer/root
+    fi
+    if [ ! -f /layer/usr/lib/tmpfiles.d/00-velociraptor-bootc.conf ]; then
+      printf 'd /var/roothome 0700 root root -
+'         > /layer/usr/lib/tmpfiles.d/00-velociraptor-bootc.conf
+    fi
+
+    if [ -f /layer/var/lib/noctalia-greeter/greeter.toml ] && [ ! -f /layer/etc/noctalia-greeter/greeter.toml ]; then
+      mkdir -p -m 0755 /layer/etc/noctalia-greeter
+      mv /layer/var/lib/noctalia-greeter/greeter.toml /layer/etc/noctalia-greeter/greeter.toml
+      rmdir /layer/var/lib/noctalia-greeter 2>/dev/null || true
+      printf 'C /var/lib/noctalia-greeter/greeter.toml 0644 greeter greeter - /etc/noctalia-greeter/greeter.toml
+'         >> /layer/usr/lib/tmpfiles.d/00-velociraptor-bootc.conf
+    fi
+
+    touch /layer/etc/passwd /layer/etc/group
+    if [ -x /layer/usr/bin/systemd-sysusers ]; then
+      LD_LIBRARY_PATH="/layer%{libdir}/systemd:/layer%{libdir}"         /layer/usr/bin/systemd-sysusers --root=/layer || true
+    fi
+    grep -q '^root:' /layer/etc/passwd || printf 'root:x:0:0:Super User:/root:/bin/sh
+' >> /layer/etc/passwd
+    grep -q '^nobody:' /layer/etc/passwd || printf 'nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
+' >> /layer/etc/passwd
+    grep -q '^linuxbrew:' /layer/etc/passwd || printf 'linuxbrew:x:990:990:Linuxbrew package manager:/var/home/linuxbrew:/sbin/nologin
+' >> /layer/etc/passwd
+    grep -q '^greeter:' /layer/etc/passwd || printf 'greeter:x:989:989:greetd Noctalia Greeter:/var/lib/noctalia-greeter:/sbin/nologin
+' >> /layer/etc/passwd
+    grep -q '^root:' /layer/etc/group || printf 'root:x:0:
+' >> /layer/etc/group
+    grep -q '^wheel:' /layer/etc/group || printf 'wheel:x:10:
+' >> /layer/etc/group
+    grep -q '^nobody:' /layer/etc/group || printf 'nobody:x:65534:
+' >> /layer/etc/group
+    grep -q '^linuxbrew:' /layer/etc/group || printf 'linuxbrew:x:990:
+' >> /layer/etc/group
+    grep -q '^greeter:' /layer/etc/group || printf 'greeter:x:989:
+' >> /layer/etc/group
+    if [ ! -f /layer/etc/shadow ]; then
+      printf 'root:*:19000:0:99999:7:::
+' > /layer/etc/shadow
+      chmod 0600 /layer/etc/shadow
+    fi
+    if [ ! -f /layer/etc/gshadow ]; then
+      printf 'root:*::
+' > /layer/etc/gshadow
+      chmod 0600 /layer/etc/gshadow
+    fi
+
     cd "%{install-root}"
     build-oci <<EOF
     gzip: gzip
