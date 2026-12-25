@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/velociraptor.webp" alt="velociraptor logo" width="260" />
+</p>
+
 # velociraptor
 
 Pure `freedesktop-sdk` (25.08) BuildStream v2 desktop gaming OS inspired by Bluefin Dakota with two deliberate breaks (which makes it way too mesy to fork Dakota):
