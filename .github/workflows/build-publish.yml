@@ -108,8 +108,8 @@ jobs:
 
       - name: Push OCI image & sign with cosign
         run: |
-          IMAGE_REF="ghcr.io/velociraptor-os/velociraptor"
-          if [[ "${IMAGE_REF}" == "ghcr.io/velociraptor-os/"* ]]; then
+          IMAGE_REF="ghcr.io/gamingwithpenguins/velociraptor"
+          if [[ "${IMAGE_REF}" == "ghcr.io/gamingwithpenguins/"* ]]; then
             IMAGE_REF="ghcr.io/${GITHUB_REPOSITORY,,}"
           fi
           echo "==> Pushing & signing ${IMAGE_REF}:testing"
