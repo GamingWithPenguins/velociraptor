@@ -1,1 +1,1 @@
-kargs = ["quiet", "splash", "systemd.show_status=auto"]
+kargs = ["splash", "systemd.show_status=yes"]

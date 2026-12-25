@@ -44,6 +44,8 @@ build-depends:
   filename: components/zstd.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/cpio.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/linux-firmware.bst
 - core/base-platform.bst
 - core/plymouth.bst
 - core/bootc.bst
