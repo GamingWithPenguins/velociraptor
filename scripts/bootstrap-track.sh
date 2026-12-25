@@ -10,7 +10,6 @@ bst -o target_arch "${ARCH}" source track \
 
 echo "==> Step 2: Refreshing cargo2 Cargo.lock crate manifests across velociraptor"
 bst -o target_arch "${ARCH}" source track \
-  core/bootloader.bst \
   core/bootc.bst \
   core/ujust.bst \
   login/greetd.bst \

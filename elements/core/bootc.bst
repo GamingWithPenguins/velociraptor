@@ -1,7 +1,7 @@
 kind: manual
 
 description: |
-  bootc transactional OCI host manager built via freedesktop-sdk rust.bst + cargo2 (Dakotaraptor pattern).
+  bootc transactional OCI host manager (composefs-native backend) built via freedesktop-sdk rust.bst + cargo2.
 
 sources:
 - kind: git_repo
@@ -1729,6 +1729,10 @@ sources:
     name: zstd-sys
     version: "2.2.0+zstd.1.6.0"
     sha: "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
+- kind: local
+  path: files/bootc/setup-root-conf.toml
+- kind: local
+  path: files/bootc/10-velociraptor.toml
 
 build-depends:
 - junction: junctions/freedesktop-sdk.bst
@@ -1749,7 +1753,9 @@ build-depends:
 - deps/system-plumbing.bst
 
 runtime-depends:
-- core/kernel.bst
+- junction: junctions/freedesktop-sdk.bst
+  filename: components/zstd.bst
+- core/base-platform.bst
 - core/bootloader.bst
 - deps/system-plumbing.bst
 
@@ -1761,3 +1767,6 @@ config:
   install-commands:
   - |
     make install install-ostree-hooks SKIP_BUILD=1 DISABLE_DOCS=1 DESTDIR="%{install-root}" prefix="%{prefix}"
+    install -Dm644 setup-root-conf.toml "%{install-root}%{indep-libdir}/composefs/setup-root-conf.toml"
+    install -Dm644 10-velociraptor.toml "%{install-root}%{indep-libdir}/bootc/kargs.d/10-velociraptor.toml"
+    [ -d "%{install-root}%{indep-libdir}/dracut/modules.d/51bootc" ] || { echo "error: 51bootc dracut module missing after make install" >&2; exit 1; }

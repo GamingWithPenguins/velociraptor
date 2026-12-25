@@ -15,19 +15,13 @@ config:
   - |
     rm -rf /layer/run/* /layer/run/.[!.]* /layer/run/..?* 2>/dev/null || true
     rm -rf /layer/tmp/* /layer/tmp/.[!.]* /layer/tmp/..?* 2>/dev/null || true
-    mkdir -p -m 0755 /layer/dev /layer/proc /layer/sys /layer/run /layer/var /layer/sysroot /layer/boot /layer/etc /layer/usr/lib/ostree /layer/usr/lib/tmpfiles.d
+    mkdir -p -m 0755 /layer/dev /layer/proc /layer/sys /layer/run /layer/var /layer/sysroot /layer/boot /layer/etc /layer/usr/lib/composefs /layer/usr/lib/tmpfiles.d
     mkdir -p -m 1777 /layer/tmp
 
-    if [ -d /layer/ostree ] && [ ! -L /layer/ostree ]; then
-      mkdir -p -m 0755 /layer/sysroot/ostree
-      cp -a /layer/ostree/. /layer/sysroot/ostree/ 2>/dev/null || true
-      rm -rf /layer/ostree
-    fi
-    ln -sfn sysroot/ostree /layer/ostree
-
-    if [ ! -f /layer/usr/lib/ostree/prepare-root.conf ]; then
-      printf '[composefs]\nenabled = yes\n\n[sysroot]\nreadonly = true\n' > /layer/usr/lib/ostree/prepare-root.conf
-    fi
+    [ -f /layer/usr/lib/composefs/setup-root-conf.toml ] || { echo "error: missing /usr/lib/composefs/setup-root-conf.toml" >&2; exit 1; }
+    [ -f /layer/usr/lib/bootc/install/00-defaults.toml ] || { echo "error: missing /usr/lib/bootc/install/00-defaults.toml" >&2; exit 1; }
+    [ -f /layer/usr/lib/dracut/modules.d/51bootc/module-setup.sh ] || { echo "error: missing 51bootc dracut module" >&2; exit 1; }
+    [ ! -e /layer/usr/lib/ostree/prepare-root.conf ] || { echo "error: prepare-root.conf forces OSTree mode and breaks composefs+systemd-boot" >&2; exit 1; }
 
     if [ -d /layer/root ] && [ ! -L /layer/root ]; then
       rmdir /layer/root 2>/dev/null || true
@@ -84,7 +78,6 @@ config:
         - "/sbin/init"
         Labels:
           containers.bootc: "1"
-          ostree.bootable: "1"
           org.opencontainers.image.title: "velociraptor"
           org.opencontainers.image.description: "Pure freedesktop-sdk + Noctalia single gaming bootc image (zero GNOME OS, zero NVIDIA)"
           org.opencontainers.image.base.name: "freedesktop-sdk-25.08"

@@ -1,7 +1,7 @@
 kind: manual
 
 description: |
-  Open Gaming Collective (OGC) Linux kernel.
+  Open Gaming Collective (OGC) Linux kernel + linux-firmware and dracut composefs-native bootc initramfs (51bootc + Velociraptor Plymouth splash).
 
 sources:
 - kind: git_repo
@@ -35,8 +35,6 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/systemd.bst
 - junction: junctions/freedesktop-sdk.bst
-  filename: components/systemd-ukify.bst
-- junction: junctions/freedesktop-sdk.bst
   filename: components/openssl.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/elfutils.bst
@@ -48,10 +46,12 @@ build-depends:
   filename: components/cpio.bst
 - core/base-platform.bst
 - core/plymouth.bst
+- core/bootc.bst
 
 runtime-depends:
 - core/base-platform.bst
 - core/plymouth.bst
+- core/bootc.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/linux-firmware.bst
 - junction: junctions/freedesktop-sdk.bst
@@ -82,46 +82,12 @@ config:
     KVER=$(make -s kernelrelease)
     DRACUT_TMP="%{build-root}/.dracut-tmp"
     mkdir -p "${DRACUT_TMP}"
-    DRACUT_EXTRA=""
-    if [ -d "%{indep-libdir}/dracut/modules.d/98ostree" ] || [ -d "%{libdir}/dracut/modules.d/98ostree" ]; then
-      DRACUT_EXTRA="--add ostree"
-    fi
+    [ -d "%{indep-libdir}/dracut/modules.d/51bootc" ] || { echo "error: 51bootc dracut module not found" >&2; exit 1; }
+    [ -f "%{indep-libdir}/composefs/setup-root-conf.toml" ] || { echo "error: setup-root-conf.toml not found" >&2; exit 1; }
     TMPDIR="${DRACUT_TMP}" dracut --verbose --no-hostonly --no-hostonly-cmdline --force \
       --tmpdir "${DRACUT_TMP}" \
       --conf "%{install-root}%{indep-libdir}/dracut/dracut.conf.d/10-velociraptor-bootc.conf" \
       --kmoddir "%{install-root}%{indep-libdir}/modules/${KVER}" \
-      --kver "${KVER}" ${DRACUT_EXTRA} \
+      --kver "${KVER}" --add bootc \
       "%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img"
-  - |
-    KVER=$(make -s kernelrelease)
-    EFI_ARCH="x64"
-    EFI_STUB="%{indep-libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
-    [ -f "${EFI_STUB}" ] || EFI_STUB="%{libdir}/systemd/boot/efi/linux${EFI_ARCH}.efi.stub"
-    [ -f "${EFI_STUB}" ] || { echo "error: EFI stub not found: ${EFI_STUB}" >&2; exit 1; }
-    DRACUT_TMP="%{build-root}/.dracut-tmp"
-    mkdir -p "${DRACUT_TMP}"
-    cat <<'EOF' > "${DRACUT_TMP}/os-release"
-    NAME="velociraptor"
-    PRETTY_NAME="velociraptor Gaming (Freedesktop + Noctalia)"
-    ID=velociraptor
-    ID_LIKE=freedesktop-sdk
-    VERSION="1.0 (Rolling)"
-    VERSION_ID=1.0
-    VARIANT="Umbriel Gaming"
-    VARIANT_ID=gaming
-    DEFAULT_HOSTNAME=velociraptor
-    HOME_URL="https://github.com/GamingWithPenguins/velociraptor"
-    SUPPORT_URL="https://github.com/GamingWithPenguins/velociraptor/issues"
-    BUG_REPORT_URL="https://github.com/GamingWithPenguins/velociraptor/issues"
-    IMAGE_ID=velociraptor
-    OSTREE_VERSION=1.0
-    EOF
-    TMPDIR="${DRACUT_TMP}" ukify build \
-      --linux="%{install-root}%{indep-libdir}/modules/${KVER}/vmlinuz" \
-      --initrd="%{install-root}%{indep-libdir}/modules/${KVER}/initramfs.img" \
-      --stub="${EFI_STUB}" \
-      --os-release=@"${DRACUT_TMP}/os-release" \
-      --uname="${KVER}" \
-      --cmdline="rw quiet splash systemd.show_status=auto" \
-      --output="%{install-root}%{indep-libdir}/modules/${KVER}/uki.efi"
     rm -rf "${DRACUT_TMP}"
