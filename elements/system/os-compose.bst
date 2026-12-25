@@ -1,10 +1,11 @@
 kind: compose
 
 description: |
-  Immutable velociraptor root filesystem composition (Umbriel + Noctalia v5 + Luciole + CUPS + Homebrew + ujust + Native Steam + Flathub Suite).
+  Immutable velociraptor root filesystem composition (Plymouth + Umbriel + Noctalia v5 + Luciole + CUPS + Homebrew + ujust + Native Steam + Flathub Suite).
 
 build-depends:
 - core/base-platform.bst
+- core/plymouth.bst
 - core/homebrew.bst
 - core/flathub.bst
 - core/ujust.bst
@@ -29,10 +30,10 @@ build-depends:
 - flatpaks/flatpak-theme-bridge.bst
 
 config:
-  include:
-  - runtime
-  - extra
   exclude:
+  - debug
   - devel
   - doc
+  - tests
+  - shells
   include-orphans: true

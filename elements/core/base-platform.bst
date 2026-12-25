@@ -1,7 +1,7 @@
 kind: stack
 
 description: |
-  Pure freedesktop-sdk core system stack (systemd, cryptsetup, lvm2, btrfs-progs, dosfstools, CUPS, curl, sudo, openssh, PipeWire, Flatpak) + local system-plumbing.
+  Pure freedesktop-sdk core system stack (systemd, Plymouth, cryptsetup, lvm2, btrfs-progs, dosfstools, CUPS, curl, sudo, openssh, PipeWire, Flatpak) + local system-plumbing.
 
 depends:
 - junction: junctions/freedesktop-sdk.bst
@@ -43,3 +43,4 @@ depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/ca-certificates.bst
 - deps/system-plumbing.bst
+- core/plymouth.bst
