@@ -1,7 +1,7 @@
 kind: manual
 
 description: |
-  Open Gaming Collective (OGC) Linux kernel + linux-firmware, dracut bootc initramfs, and UKI (future roadmap: CachyOS kernel swap).
+  Open Gaming Collective (OGC) Linux kernel.
 
 sources:
 - kind: git_repo
@@ -47,9 +47,11 @@ build-depends:
 - junction: junctions/freedesktop-sdk.bst
   filename: components/cpio.bst
 - core/base-platform.bst
+- core/plymouth.bst
 
 runtime-depends:
 - core/base-platform.bst
+- core/plymouth.bst
 - junction: junctions/freedesktop-sdk.bst
   filename: components/linux-firmware.bst
 - junction: junctions/freedesktop-sdk.bst
@@ -76,6 +78,7 @@ config:
     make INSTALL_MOD_PATH="%{install-root}%{prefix}" modules_install
   - |
     export PATH="/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
+    export PLYMOUTH_LOGO_FILE="%{datadir}/pixmaps/velociraptor-logo.png"
     KVER=$(make -s kernelrelease)
     DRACUT_TMP="%{build-root}/.dracut-tmp"
     mkdir -p "${DRACUT_TMP}"
@@ -107,9 +110,9 @@ config:
     VARIANT="Umbriel Gaming"
     VARIANT_ID=gaming
     DEFAULT_HOSTNAME=velociraptor
-    HOME_URL="https://github.com/velociraptor-os/velociraptor"
-    SUPPORT_URL="https://github.com/velociraptor-os/velociraptor/issues"
-    BUG_REPORT_URL="https://github.com/velociraptor-os/velociraptor/issues"
+    HOME_URL="https://github.com/GamingWithPenguins/velociraptor"
+    SUPPORT_URL="https://github.com/GamingWithPenguins/velociraptor/issues"
+    BUG_REPORT_URL="https://github.com/GamingWithPenguins/velociraptor/issues"
     IMAGE_ID=velociraptor
     OSTREE_VERSION=1.0
     EOF
