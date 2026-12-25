@@ -68,6 +68,8 @@ jobs:
           docker rm -f bst2-build 2>/dev/null || true
           docker rmi registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229 2>/dev/null || true
           sudo rm -rf "${HOME}/.cache/buildstream/build" "${HOME}/.cache/buildstream/tmp" 2>/dev/null || true
+          sudo swapoff /var/tmp/ci-swapfile 2>/dev/null || true
+          sudo rm -f /var/tmp/ci-swapfile 2>/dev/null || true
           sudo chown -R "$(id -u):$(id -g)" "${HOME}/.cache/buildstream" ./out 2>/dev/null || true
 
       - name: Save BuildStream CAS & sources cache
