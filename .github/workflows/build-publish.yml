@@ -109,8 +109,11 @@ jobs:
       - name: Push OCI image & sign with cosign
         run: |
           IMAGE_REF="ghcr.io/gamingwithpenguins/velociraptor"
-          if [[ "${IMAGE_REF}" == "ghcr.io/gamingwithpenguins/"* ]]; then
-            IMAGE_REF="ghcr.io/${GITHUB_REPOSITORY,,}"
+          if [[ -n "${GITHUB_REPOSITORY:-}" ]] && [[ "${IMAGE_REF}" == "ghcr.io/"* ]]; then
+            REPO_OWNER="${GITHUB_REPOSITORY%%/*}"
+            if [[ "${IMAGE_REF,,}" != "ghcr.io/${REPO_OWNER,,}/"* ]]; then
+              IMAGE_REF="ghcr.io/${GITHUB_REPOSITORY,,}"
+            fi
           fi
           echo "==> Pushing & signing ${IMAGE_REF}:testing"
           REGISTRY_AUTH_FILE="${HOME}/.docker/config.json" skopeo copy --digestfile=/tmp/oci.digest oci:./out/oci-rechunked "docker://${IMAGE_REF}:testing"

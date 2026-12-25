@@ -1,5 +1,5 @@
 arch := "x86_64"
-registry := "ghcr.io/velociraptor-os/velociraptor"
+registry := "ghcr.io/gamingwithpenguins/velociraptor"
 
 default:
   @just --list

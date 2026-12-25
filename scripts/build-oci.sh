@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ARCH="x86_64"
-REGISTRY="ghcr.io/velociraptor-os/velociraptor"
+REGISTRY="ghcr.io/gamingwithpenguins/velociraptor"
 TAG="${1:-latest}"
 OUT_DIR="./out/oci"
 
